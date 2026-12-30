@@ -149,17 +149,43 @@
         </div>
       </div>
 
-      <!-- Extra Drive Videos (your demos reused) -->
-      <div class="project-card"
-           data-video="https://drive.google.com/file/d/1oeNAinVpS1Cg0AN6HsgAmsE9Rj3zCdbI/preview">
-        <iframe src="https://drive.google.com/file/d/1oeNAinVpS1Cg0AN6HsgAmsE9Rj3zCdbI/preview"></iframe>
-        <span>XR Gameplay Demo</span>
-      </div>
-
-      <div class="project-card"
-           data-video="https://drive.google.com/file/d/1zJCi4QBff7G6eV_Heav7oHG_HtjanuCn/preview">
-        <iframe src="https://drive.google.com/file/d/1zJCi4QBff7G6eV_Heav7oHG_HtjanuCn/preview"></iframe>
-        <span>XR Training Simulation</span>
+      <div class="project-card project-card--vr"
+           data-video="https://drive.google.com/file/d/17cBMIcRqtppZC7pXJe-FjdUM-SYOx8bi/preview"
+           role="button"
+           tabindex="0"
+           aria-label="Play Tower Climber Safety VR demo video"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+        <div class="vr-thumb">
+          <img src="assets/tower-climber-safety-vr/cover.webp"
+               alt="Tower Climber Safety VR — telecom tower climbing safety training simulation"
+               loading="lazy">
+          <span class="vr-play-btn" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </span>
+          <span class="vr-thumb-badge">VR Safety Training Simulation</span>
+        </div>
+        <div class="project-info">
+          <div class="project-header">
+            <h3 class="project-title">Tower Climber Safety VR</h3>
+            <span class="status-badge status-badge--vr">VR Demo</span>
+          </div>
+          <p class="project-desc">
+            An immersive VR-based safety training simulation designed for telecom tower climbers. The experience includes interactive equipment inspection, safe climbing procedures, electrical and site hazard awareness, and a final safety assessment.
+          </p>
+          <div class="tech-badges">
+            <span>Unity</span>
+            <span>C#</span>
+            <span>XR Interaction Toolkit</span>
+            <span>OpenXR</span>
+            <span>Meta Quest / VR Development</span>
+          </div>
+          <div class="project-links">
+            <a href="https://drive.google.com/file/d/17cBMIcRqtppZC7pXJe-FjdUM-SYOx8bi/view?usp=drive_link" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Watch Demo</a>
+            <a href="https://github.com/akshay-8285/TowerClimberSafetyVR" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub</a>
+          </div>
+        </div>
       </div>
 
     </div>
