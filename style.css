@@ -275,84 +275,50 @@ footer {
 .project-card--featured .featured-thumb {
   width: 100%;
   aspect-ratio: 16 / 9;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(94, 234, 212, 0.22), transparent 55%),
-    radial-gradient(circle at 80% 75%, rgba(167, 139, 250, 0.24), transparent 55%),
-    linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0f2937 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 1rem;
+  background: #0f172a;
   position: relative;
   overflow: hidden;
   border-bottom: 1px solid rgba(148, 163, 184, 0.16);
 }
 
-.project-card--featured .featured-thumb::before {
+.project-card--featured .featured-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.project-card--featured:hover .featured-thumb img {
+  transform: scale(1.04);
+}
+
+.project-card--featured .featured-thumb::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 20px 20px;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(to top, rgba(2, 6, 23, 0.68), transparent);
   pointer-events: none;
 }
 
-.project-card--featured .featured-thumb-icons {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.65rem;
-}
-
-.project-card--featured .featured-icon-chip {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+.project-card--featured .featured-thumb-badge {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.7rem;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  font-size: 0.8rem;
-  font-weight: 700;
+  padding: 0.28rem 0.68rem;
+  border-radius: 9999px;
+  font-size: 0.73rem;
+  font-weight: 600;
   letter-spacing: 0.02em;
   color: #f8fafc;
-  background: rgba(2, 6, 23, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
-}
-
-.project-card--featured .featured-icon-chip--teal {
-  border-color: rgba(94, 234, 212, 0.55);
-  color: #5eead4;
-}
-
-.project-card--featured .featured-icon-chip--violet {
-  border-color: rgba(167, 139, 250, 0.55);
-  color: #c4b5fd;
-}
-
-.project-card--featured .featured-icon-chip--blue {
-  border-color: rgba(96, 165, 250, 0.55);
-  color: #93c5fd;
-}
-
-.project-card--featured .featured-icon-chip--amber {
-  border-color: rgba(251, 191, 36, 0.55);
-  color: #fcd34d;
-}
-
-.project-card--featured .featured-thumb-label {
-  position: relative;
-  z-index: 1;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #cbd5e1;
-  text-align: center;
+  background: rgba(2, 6, 23, 0.78);
+  border: 1px solid rgba(94, 234, 212, 0.45);
+  backdrop-filter: blur(6px);
 }
 
 .project-card--featured .status-badge--demo {

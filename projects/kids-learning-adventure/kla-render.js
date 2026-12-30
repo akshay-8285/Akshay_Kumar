@@ -88,9 +88,14 @@
     if (isSafeUrl(game.thumbnail)) {
       const img = document.createElement("img");
       img.src = game.thumbnail;
-      img.alt = `${game.title} thumbnail`;
+      img.alt = game.isConceptArt
+        ? `${game.title} concept artwork`
+        : `${game.title} gameplay screenshot`;
       img.loading = "lazy";
       wrap.appendChild(img);
+      if (game.isConceptArt) {
+        wrap.appendChild(el("span", "kla-thumb-tag", "Concept Art"));
+      }
     } else {
       wrap.appendChild(createCoverElement(game, false));
     }
@@ -298,12 +303,30 @@
     }
 
     if (isSafeUrl(game.thumbnail)) {
-      const thumbWrap = el("div", "kla-thumb-wrap");
+      const thumbWrap = el("div", "kla-video-frame kla-concept-frame");
       const img = document.createElement("img");
       img.src = game.thumbnail;
-      img.alt = `${game.title} preview`;
+      img.alt = game.isConceptArt
+        ? `${game.title} concept artwork`
+        : `${game.title} preview`;
       thumbWrap.appendChild(img);
+      if (game.isConceptArt) {
+        thumbWrap.appendChild(el("span", "kla-thumb-tag kla-thumb-tag--lg", "Concept Art"));
+      }
       mediaCard.appendChild(thumbWrap);
+
+      const statusMeta = getStatusMeta(game.status);
+      const caption = el("div", "kla-media-caption");
+      caption.appendChild(
+        el(
+          "span",
+          null,
+          game.isConceptArt
+            ? `Concept artwork preview — ${statusMeta.label.toLowerCase()}. Gameplay demo and builds will be added once developed.`
+            : `${game.title} — ${statusMeta.label}`
+        )
+      );
+      mediaCard.appendChild(caption);
       return mediaCard;
     }
 
@@ -385,7 +408,33 @@
 
     // Main 2-col detail grid
     const grid = el("div", "kla-detail-grid");
-    grid.appendChild(createVideoMedia(game));
+    const mediaStack = el("div", "kla-media-stack");
+    mediaStack.appendChild(createVideoMedia(game));
+
+    // Optional real screenshot showcase below embedded video (e.g., Math Monster Adventure)
+    const shots = Array.isArray(game.screenshots)
+      ? game.screenshots.filter(s => s && isSafeUrl(s.src))
+      : [];
+    if (isSafeUrl(game.demoVideoUrl) && shots.length > 0) {
+      const strip = el("div", "kla-screenshot-strip");
+      shots.forEach(shot => {
+        const fig = el("figure", "kla-screenshot-card");
+        const frame = el("div", "kla-thumb-wrap");
+        const img = document.createElement("img");
+        img.src = shot.src;
+        img.alt = shot.caption || `${game.title} screenshot`;
+        img.loading = "lazy";
+        frame.appendChild(img);
+        fig.appendChild(frame);
+        if (shot.caption) {
+          fig.appendChild(el("figcaption", "kla-screenshot-caption", shot.caption));
+        }
+        strip.appendChild(fig);
+      });
+      mediaStack.appendChild(strip);
+    }
+
+    grid.appendChild(mediaStack);
 
     // Info & actions panel
     const panel = el("aside", "kla-info-panel");

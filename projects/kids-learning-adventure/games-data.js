@@ -16,7 +16,7 @@ window.KIDS_LEARNING_DATA = {
     overview:
       "Maintained as a single modular Unity repository, Kids Learning Adventure brings together bite-sized learning games spanning math, phonics, science, and vocabulary. Each game module plugs into the collection independently, allowing new subjects and mini-games to be added over time without redesigning the portfolio or repository structure.",
     githubUrl: "https://github.com/akshay-8285/Kids-Learning-Adventure",
-    thumbnail: null,
+    thumbnail: "../../assets/kids-learning-adventure/main-project-cover.webp",
     technologies: ["Unity", "C#", "WebGL", "Android"]
   },
 
@@ -67,7 +67,19 @@ window.KIDS_LEARNING_DATA = {
         "An interactive math mini-game where children practice core arithmetic challenges through playful monster encounters.",
       description:
         "Math Monster Adventure is the first playable module in the Kids Learning Adventure collection. Built with Unity and C#, it blends approachable arithmetic gameplay with immediate visual feedback to keep young learners engaged while building confidence in math fundamentals.",
-      thumbnail: null,
+      thumbnail: "../../assets/kids-learning-adventure/math-monster-adventure/thumbnail.webp",
+      coverImage: "../../assets/kids-learning-adventure/math-monster-adventure/gameplay-cover.webp",
+      screenshots: [
+        {
+          src: "../../assets/kids-learning-adventure/math-monster-adventure/thumbnail.webp",
+          caption: "Gameplay — Lv.1 Sunny Addition"
+        },
+        {
+          src: "../../assets/kids-learning-adventure/math-monster-adventure/gameplay-cover.webp",
+          caption: "Title Screen — Math Monster Adventure"
+        }
+      ],
+      isConceptArt: false,
       category: "Mathematics",
       accent: "teal",
       icon: "math",
@@ -95,7 +107,8 @@ window.KIDS_LEARNING_DATA = {
         "A planned phonics mini-game focused on letter sounds and early reading skills through bubble-popping interactions.",
       description:
         "Phonics Bubble Pop is a planned module in the Kids Learning Adventure collection aimed at helping children recognize letter sounds and phonetic patterns through quick, tactile gameplay.",
-      thumbnail: null,
+      thumbnail: "../../assets/kids-learning-adventure/phonics-bubble-pop/concept-cover.webp",
+      isConceptArt: true,
       category: "Phonics & Reading",
       accent: "violet",
       icon: "phonics",
@@ -117,7 +130,8 @@ window.KIDS_LEARNING_DATA = {
         "A planned science mini-game inviting kids to explore categories, objects, and basic scientific concepts.",
       description:
         "Science Sorting Lab is a planned module in the Kids Learning Adventure collection designed around hands-on classification and discovery challenges that introduce foundational science topics.",
-      thumbnail: null,
+      thumbnail: "../../assets/kids-learning-adventure/science-sorting-lab/concept-cover.webp",
+      isConceptArt: true,
       category: "Science",
       accent: "blue",
       icon: "science",
@@ -139,7 +153,8 @@ window.KIDS_LEARNING_DATA = {
         "A planned vocabulary and spelling mini-game where children construct words through guided interactive puzzles.",
       description:
         "Word Builder Adventure is a planned module in the Kids Learning Adventure collection focused on building spelling confidence and vocabulary through approachable word-assembly challenges.",
-      thumbnail: null,
+      thumbnail: "../../assets/kids-learning-adventure/word-builder-adventure/concept-cover.webp",
+      isConceptArt: true,
       category: "Vocabulary & Spelling",
       accent: "amber",
       icon: "words",
