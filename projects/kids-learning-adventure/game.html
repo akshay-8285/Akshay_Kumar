@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Details | Kids Learning Adventure</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="kla.css">
+</head>
+
+<body class="dark" data-kla-page="detail">
+
+<header class="navbar kla-navbar">
+  <h1 class="logo"><a href="../../index.html" class="logo-link">Akshay Kumar</a></h1>
+  <nav class="nav-links">
+    <a href="index.html">← All Games</a>
+    <a href="../../index.html#projects">Portfolio</a>
+    <a href="https://github.com/akshay-8285/Kids-Learning-Adventure" target="_blank" rel="noopener noreferrer" class="nav-cta">GitHub</a>
+  </nav>
+</header>
+
+<main class="kla-main">
+  <nav class="kla-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html">Portfolio</a>
+    <span class="kla-breadcrumb-sep">/</span>
+    <a href="index.html">Kids Learning Adventure</a>
+    <span class="kla-breadcrumb-sep">/</span>
+    <span class="kla-breadcrumb-current" id="kla-breadcrumb-current">Game Details</span>
+  </nav>
+
+  <!-- Populated dynamically by kla-render.js based on ?game=<slug> -->
+  <div id="kla-game-detail"></div>
+</main>
+
+<footer>
+  <p>© Akshay Kumar</p>
+</footer>
+
+<script src="games-data.js"></script>
+<script src="kla-render.js"></script>
+</body>
+</html>

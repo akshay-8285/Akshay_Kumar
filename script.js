@@ -18,6 +18,7 @@ const closeBtn = document.querySelector(".close");
 
 document.querySelectorAll(".project-card").forEach(card => {
   card.onclick = () => {
+    if (!card.dataset.video) return;
     modal.style.display = "flex";
     modalVideo.src = card.dataset.video + "?autoplay=1";
   };
